@@ -17,9 +17,8 @@ const SITEMAP_PATH = path.join(ROOT, 'public', 'sitemap.xml');
 const SITE_URL = process.env.VITE_BRAND_SITE_URL ?? 'https://claysbrain.com';
 const BRAND_H1 = process.env.VITE_BRAND_H1 ?? 'Clay Seifert';
 const BRAND_BYLINE = process.env.VITE_BRAND_BYLINE ?? '';
-const BRAND_TAGLINE = process.env.VITE_BRAND_TAGLINE ?? 'Working at the intersection of architecture, AI, and construction robotics.';
+const BRAND_TAGLINE = process.env.VITE_BRAND_TAGLINE ?? '';
 const BRAND_SITE_NAME = process.env.VITE_BRAND_SITE_NAME ?? 'Clay Seifert';
-const BRAND_HEADSHOT_CAPTION = process.env.VITE_BRAND_HEADSHOT_CAPTION ?? 'Clay Seifert';
 
 const TARGET_MAX_DIM = 1024;
 const WEBP_QUALITY = 85;
@@ -43,12 +42,6 @@ function slugFromFilename(filename) {
 function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-    }[c]));
-}
-
-function escapeXml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
     }[c]));
 }
 
@@ -143,7 +136,9 @@ async function writeGallery(items) {
           </figcaption>
         </figure>`).join('\n');
 
-    const galleryTitle = `Gallery — ${BRAND_SITE_NAME}`;
+    const featured = items.find((it) => it.outName === 'ariel-view-wood-clt-limestone-organic-buildings-that-229f33e9.webp') ?? items[0];
+    const featuredUrl = featured ? `${SITE_URL}/portfolio/${featured.outName}` : '';
+    const galleryTitle = `Image Gallery — ${BRAND_SITE_NAME}`;
     const galleryDescription = BRAND_TAGLINE
         ? `Selected architectural and design studies by ${BRAND_SITE_NAME} — ${BRAND_TAGLINE.replace(/^[A-Z]/, (c) => c.toLowerCase())}`
         : `Selected architectural and design studies by ${BRAND_SITE_NAME}.`;
@@ -165,7 +160,9 @@ async function writeGallery(items) {
     <meta property="og:title" content="${escapeHtml(galleryTitle)}">
     <meta property="og:description" content="${escapeHtml(galleryDescription)}">
     <meta property="og:site_name" content="${escapeHtml(BRAND_SITE_NAME)}">
+    ${featuredUrl ? `<meta property="og:image" content="${featuredUrl}">` : ''}
     <meta name="twitter:card" content="summary_large_image">
+    ${featuredUrl ? `<meta name="twitter:image" content="${featuredUrl}">` : ''}
     <meta name="twitter:title" content="${escapeHtml(galleryTitle)}">
     <meta name="twitter:description" content="${escapeHtml(galleryDescription)}">
     <script type="application/ld+json">
@@ -175,6 +172,7 @@ async function writeGallery(items) {
         "name": ${JSON.stringify(galleryTitle)},
         "url": "${SITE_URL}/gallery.html",
         "description": ${JSON.stringify(galleryDescription)},
+        ${featuredUrl ? `"primaryImageOfPage": ${JSON.stringify(featuredUrl)},` : ''}
         "isPartOf": { "@type": "WebSite", "name": ${JSON.stringify(BRAND_SITE_NAME)}, "url": "${SITE_URL}/" },
         "creator": { "@type": "Person", "@id": "https://claysbrain.com/#clay", "name": "Clay Seifert" }
     }
@@ -227,8 +225,6 @@ ${figures}
 async function writeSitemap(items) {
     const imageEntries = items.map((it) => `        <image:image>
             <image:loc>${SITE_URL}/portfolio/${it.outName}</image:loc>
-            <image:title>${escapeXml(it.title)}</image:title>
-            <image:caption>${escapeXml(it.caption)}</image:caption>
         </image:image>`).join('\n');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -238,8 +234,6 @@ async function writeSitemap(items) {
         <loc>${SITE_URL}/</loc>
         <image:image>
             <image:loc>${SITE_URL}/headshot.jpg</image:loc>
-            <image:title>Clay Seifert</image:title>
-            <image:caption>${escapeXml(BRAND_HEADSHOT_CAPTION)}</image:caption>
         </image:image>
     </url>
     <url>
