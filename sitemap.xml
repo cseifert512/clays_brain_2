@@ -10,6 +10,27 @@
     <url>
         <loc>https://claysbrain.com/gallery.html</loc>
         <image:image>
+            <image:loc>https://claysbrain.com/portfolio/flowers-aggregating-in-field-looking-up-at-techno-fut-4e76326b.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/httpss-mj-runvbjhxtblf-c-httpss-mj-runp4hyn1sboti-r-4b836bcf.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/interior-shot-wood-clt-limestone-organic-building-tha-765e80ed.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/model-of-building-made-up-of-an-supported-by-trees-pe-0f4e51b6.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/polychromy-farnese-heraclese-raw-stylize-50-v-6-eb2f7e67.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/retro-futurist-ecobrutalist-vertical-farm-bridge-span-8ee39f1f.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/wood-clt-limestone-organic-building-that-extends-from-a276c7db.webp</image:loc>
+        </image:image>
+        <image:image>
             <image:loc>https://claysbrain.com/portfolio/a-cityscape-where-buildings-have-kinetic-facades-that-6759d888.webp</image:loc>
         </image:image>
         <image:image>
@@ -44,9 +65,6 @@
         </image:image>
         <image:image>
             <image:loc>https://claysbrain.com/portfolio/flowers-aggregating-in-field-looking-up-at-techno-fut-0e7ff65e.webp</image:loc>
-        </image:image>
-        <image:image>
-            <image:loc>https://claysbrain.com/portfolio/flowers-aggregating-in-field-looking-up-at-techno-fut-4e76326b.webp</image:loc>
         </image:image>
         <image:image>
             <image:loc>https://claysbrain.com/portfolio/front-elevation-ultra-fine-relief-of-data-streams-bin-b4955c67.webp</image:loc>
@@ -88,9 +106,6 @@
             <image:loc>https://claysbrain.com/portfolio/house-inspired-by-gothic-cathedral-designed-by-daniel-04548990.webp</image:loc>
         </image:image>
         <image:image>
-            <image:loc>https://claysbrain.com/portfolio/httpss-mj-runvbjhxtblf-c-httpss-mj-runp4hyn1sboti-r-4b836bcf.webp</image:loc>
-        </image:image>
-        <image:image>
             <image:loc>https://claysbrain.com/portfolio/httpss-mj-runyewi-lbq9jc-httpss-mj-runvbjhxtblf-c-htt-e14e4637.webp</image:loc>
         </image:image>
         <image:image>
@@ -127,9 +142,6 @@
             <image:loc>https://claysbrain.com/portfolio/interior-shot-wood-clt-limestone-organic-building-tha-219aa22a.webp</image:loc>
         </image:image>
         <image:image>
-            <image:loc>https://claysbrain.com/portfolio/interior-shot-wood-clt-limestone-organic-building-tha-765e80ed.webp</image:loc>
-        </image:image>
-        <image:image>
             <image:loc>https://claysbrain.com/portfolio/interior-shot-wood-clt-limestone-organic-building-tha-ef8fc676.webp</image:loc>
         </image:image>
         <image:image>
@@ -157,9 +169,6 @@
             <image:loc>https://claysbrain.com/portfolio/layered-hanging-gardens-floating-agricultural-pods-tw-c038c3b4.webp</image:loc>
         </image:image>
         <image:image>
-            <image:loc>https://claysbrain.com/portfolio/model-of-building-made-up-of-an-supported-by-trees-pe-0f4e51b6.webp</image:loc>
-        </image:image>
-        <image:image>
             <image:loc>https://claysbrain.com/portfolio/mushroom-like-concrete-structures-branching-clt-frame-8005130a.webp</image:loc>
         </image:image>
         <image:image>
@@ -179,12 +188,6 @@
         </image:image>
         <image:image>
             <image:loc>https://claysbrain.com/portfolio/organic-flowing-building-on-land-and-water-part-stere-597d6dfe.webp</image:loc>
-        </image:image>
-        <image:image>
-            <image:loc>https://claysbrain.com/portfolio/polychromy-farnese-heraclese-raw-stylize-50-v-6-eb2f7e67.webp</image:loc>
-        </image:image>
-        <image:image>
-            <image:loc>https://claysbrain.com/portfolio/retro-futurist-ecobrutalist-vertical-farm-bridge-span-8ee39f1f.webp</image:loc>
         </image:image>
         <image:image>
             <image:loc>https://claysbrain.com/portfolio/retro-futurist-ecobrutalist-vertical-farm-bridge-span-0827ddd6.webp</image:loc>
@@ -241,10 +244,49 @@
             <image:loc>https://claysbrain.com/portfolio/wood-clt-limestone-organic-building-that-extends-from-752806da.webp</image:loc>
         </image:image>
         <image:image>
-            <image:loc>https://claysbrain.com/portfolio/wood-clt-limestone-organic-building-that-extends-from-a276c7db.webp</image:loc>
-        </image:image>
-        <image:image>
             <image:loc>https://claysbrain.com/portfolio/wood-clt-limestone-organic-buildings-that-extend-from-ce3eb2c6.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/wildflower-canopy.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/flowers-aggregating-in-field-looking-up-at-techno-fut-4e76326b.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/cliffside-timber-dwelling.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/httpss-mj-runvbjhxtblf-c-httpss-mj-runp4hyn1sboti-r-4b836bcf.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/timber-interior-garden.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/interior-shot-wood-clt-limestone-organic-building-tha-765e80ed.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/stacked-timber-terraces.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/model-of-building-made-up-of-an-supported-by-trees-pe-0f4e51b6.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/polychrome-marble-niche.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/polychromy-farnese-heraclese-raw-stylize-50-v-6-eb2f7e67.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/elevated-canopy-walkways.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/retro-futurist-ecobrutalist-vertical-farm-bridge-span-8ee39f1f.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://claysbrain.com/studies/timber-boardwalk.html</loc>
+        <image:image>
+            <image:loc>https://claysbrain.com/portfolio/wood-clt-limestone-organic-building-that-extends-from-a276c7db.webp</image:loc>
         </image:image>
     </url>
 </urlset>
