@@ -11,6 +11,7 @@ function imageTag(item, attributes = 'loading="lazy"') {
 }
 
 function page(site, { title, description, route, image, type, body }) {
+    const isGallery = route === '/gallery.html';
     const url = `${site.url}${route}`;
     const imageUrl = image && `${site.url}/portfolio/${image.outName}`;
     const schema = {
@@ -52,11 +53,12 @@ function page(site, { title, description, route, image, type, body }) {
     <link rel="stylesheet" href="https://use.typekit.net/tnt2ozq.css">
     <link rel="stylesheet" href="/portfolio/gallery.css">
 </head>
-<body>
+<body${isGallery ? ' class="gallery-page"' : ''}>
     <header class="masthead frame">
-        <a class="signature" href="/">${escapeHtml(site.name)}</a>
+        ${isGallery ? `<h1 class="signature gallery-title" id="gallery-title"><a href="/">${escapeHtml(site.name)}</a></h1>` : `<a class="signature" href="/">${escapeHtml(site.name)}</a>`}
         <nav aria-label="Site">
-            ${route !== '/gallery.html' ? '<a href="/gallery.html">Gallery</a>\n            ' : ''}<a href="/">Enter latent space <span aria-hidden="true">↗</span></a>
+            ${isGallery ? '<a href="#archive">Archive <span aria-hidden="true">↓</span></a>' : '<a href="/gallery.html">Gallery</a>'}
+            <a href="/">Enter latent space <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 ${body}
@@ -65,15 +67,13 @@ ${body}
 `;
 }
 
-function card(item, selected) {
-    const href = selected ? item.route : `/portfolio/${item.outName}`;
-    return `                <figure class="card">
-                    <a class="card-link" href="${href}">
-                        ${imageTag(item)}
-                        <span>${escapeHtml(item.title)}</span>
-                    </a>
-                    <figcaption>${escapeHtml(item.caption)}</figcaption>
-                </figure>`;
+function imageTile(item, { hero = false, wide = false } = {}) {
+    const classes = ['image-tile', hero && 'image-tile--hero', wide && 'image-tile--wide'].filter(Boolean).join(' ');
+    const href = item.route ?? `/portfolio/${item.outName}`;
+    return `            <a class="${classes}" href="${href}" aria-label="${escapeHtml(item.title + '. ' + item.alt)}">
+                ${imageTag(item, hero ? 'fetchpriority="high"' : 'loading="lazy"')}
+                <span class="image-tile-arrow" aria-hidden="true">↗</span>
+            </a>`;
 }
 
 export function renderGallery(site, selected, archive) {
@@ -84,32 +84,15 @@ export function renderGallery(site, selected, archive) {
         route: '/gallery.html',
         image: lead,
         type: 'CollectionPage',
-        body: `    <main class="frame">
-        <section class="lead" aria-labelledby="gallery-title">
-            <div class="lead-copy">
-                <h1 id="gallery-title">Architecture<br>&amp; Ecology</h1>
-                <p>AI-assisted design studies by ${AUTHOR}.</p>
-                <a class="text-link" href="#selected">Explore the studies <span aria-hidden="true">↓</span></a>
-            </div>
-            <figure class="lead-figure">
-                <a href="${lead.route}">
-                    ${imageTag(lead, 'fetchpriority="high"')}
-                    <span>${escapeHtml(lead.title)} <span aria-hidden="true">↗</span></span>
-                </a>
-            </figure>
+        body: `    <main>
+        <section class="feature-wall" aria-label="Selected studies">
+${imageTile(lead, { hero: true })}
+${remaining.map((item, index) => imageTile(item, { wide: index >= 4 })).join('\n')}
         </section>
-
-        <section class="gallery-section" id="selected" aria-labelledby="selected-title">
-            <h2 id="selected-title">Selected studies</h2>
-            <div class="grid selected-grid">
-${remaining.map(item => card(item, true)).join('\n')}
-            </div>
-        </section>
-
-        <section class="gallery-section" id="archive" aria-labelledby="archive-title">
-            <h2 id="archive-title">From the archive</h2>
-            <div class="grid archive-grid">
-${archive.map(item => card(item, false)).join('\n')}
+        <section class="archive frame" id="archive" aria-labelledby="archive-title">
+            <h2 id="archive-title">Archive</h2>
+            <div class="archive-grid">
+${archive.map(item => imageTile(item)).join('\n')}
             </div>
         </section>
     </main>
